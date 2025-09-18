@@ -1,0 +1,55 @@
+﻿@model Calculator.Models.Calc
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+@*Only shows the message if a new calculator was successfully updated*@
+@if (ViewBag.SuccessMessage != null)
+{
+    <div class="alert alert-success d-flex justify-between items-center p-3 rounded shadow-sm">
+        <span>@ViewBag.SuccessMessage</span>
+        <a asp-action="Index">Back to List</a>
+    </div>
+}
+<h4>Update existing calculator data</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @Html.HiddenFor(m => m.SerialNr)
+            <div class="form-group">
+                <label asp-for="SerialNr" hidden class="control-label"></label>
+                <input asp-for="SerialNr" hidden class="form-control" />
+                <span asp-validation-for="SerialNr" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Make" class="control-label"></label>
+                <input asp-for="Make" class="form-control" />
+                <span asp-validation-for="Make" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Model" class="control-label"></label>
+                <input asp-for="Model" class="form-control" />
+                <span asp-validation-for="Model" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Functions" class="control-label"></label>
+                <input asp-for="Functions" class="form-control" />
+                <span asp-validation-for="Functions" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
